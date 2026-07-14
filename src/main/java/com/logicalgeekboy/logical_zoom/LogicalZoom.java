@@ -20,8 +20,7 @@ public class LogicalZoom implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        KeyBinding.Category category = KeyBinding.Category.create(Identifier.of("logicalzoom", "category.logical_zoom.zoom"));
-        keyBinding = new KeyBinding("key.logical_zoom.zoom", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C, category);
+        keyBinding = new KeyBinding("key.logical_zoom.zoom", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C, "key.category.logicalzoom.category.logical_zoom.zoom");
 
         currentlyZoomed = false;
         originalSmoothCameraEnabled = false;

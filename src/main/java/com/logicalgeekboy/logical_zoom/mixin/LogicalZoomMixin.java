@@ -16,11 +16,11 @@ import net.minecraft.client.render.GameRenderer;
 @Mixin(GameRenderer.class)
 public class LogicalZoomMixin {
 
-    @Inject(method = "getFov(Lnet/minecraft/client/render/Camera;FZ)F", at = @At("RETURN"), cancellable = true)
-    public void getZoomLevel(CallbackInfoReturnable<Float> callbackInfo) {
+    @Inject(method = "getFov(Lnet/minecraft/client/render/Camera;FZ)D", at = @At("RETURN"), cancellable = true)
+    public void getZoomLevel(CallbackInfoReturnable<Double> callbackInfo) {
         if(LogicalZoom.isZooming()) {
-            float fov = callbackInfo.getReturnValue();
-            callbackInfo.setReturnValue(fov * LogicalZoom.zoomLevel);
+            double fov = callbackInfo.getReturnValue();
+            callbackInfo.setReturnValue(fov * (double)LogicalZoom.zoomLevel);
         }
 
         LogicalZoom.manageSmoothCamera();
